@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>فال حافظ شب یلدا</title>
+  <meta name="description" content="نیت کن و فال حافظ شب یلدا بگیر. بدون نیاز به ثبت‌نام، آفلاین هم کار می‌کند.">
+  <meta name="theme-color" content="#1F1A2E">
+  <meta property="og:title" content="فال حافظ شب یلدا">
+  <meta property="og:description" content="نیت کن و فالت را بگیر 🍉">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header>
+    <p id="countdown" class="countdown"></p>
+    <button id="sound" class="ghost" type="button" aria-pressed="false">صدا: خاموش</button>
+  </header>
+  <main>
+    <section id="intro">
+      <svg class="still-life" viewBox="0 0 320 150" aria-hidden="true">
+        <g transform="translate(70 100)"><circle r="38" fill="#9E1B32"/><path d="M-12-34 L-14-52 L-5-43 L0-55 L5-43 L14-52 L12-34Z" fill="#9E1B32"/><ellipse cx="-14" cy="-12" rx="7" ry="12" fill="#D8435A" opacity=".7" transform="rotate(35 -14 -12)"/></g>
+        <g transform="translate(160 36)"><path class="flame" d="M0-28C12-12 11 4 0 6C-11 4-12-12 0-28Z" fill="#F4C56A"/><rect x="-9" y="8" width="18" height="86" rx="3" fill="#F6EBD5"/><rect x="-22" y="94" width="44" height="9" rx="4" fill="#C79A4A"/></g>
+        <g transform="translate(250 78)"><path d="M-55 8A55 55 0 0 0 55 8Z" fill="#3D6B3A"/><path d="M-47 8A47 47 0 0 0 47 8Z" fill="#F6EBD5"/><path d="M-41 8A41 41 0 0 0 41 8Z" fill="#D8435A"/><g fill="#1F1A2E"><circle cx="-20" cy="22" r="3"/><circle cx="0" cy="32" r="3"/><circle cx="20" cy="22" r="3"/></g></g>
+      </svg>
+      <h1>فال حافظ شب یلدا</h1>
+      <p class="lead">چشم‌ها را ببند، نیت کن، و بعد دکمه را بزن.</p>
+      <button id="draw" class="primary" type="button" disabled>فال بگیر</button>
+      <form id="pick" class="pick" novalidate>
+        <label for="number">یا غزل دلخواه (۱ تا ۴۹۵):</label>
+        <input id="number" type="number" inputmode="numeric" min="1" max="495">
+        <button class="ghost" type="submit">نمایش</button>
+      </form>
+    </section>
+
+    <article id="result" class="orsi" hidden tabindex="-1">
+      <div class="glass" aria-hidden="true"></div>
+      <h2 id="title"></h2>
+      <div id="poem" class="poem"></div>
+      <details id="meaning-box"><summary>تعبیر فال</summary><p id="meaning"></p><p id="alt"></p></details>
+      <audio id="audio" controls preload="none" aria-label="خوانش غزل"></audio>
+      <div class="actions">
+        <button id="story" class="primary small" type="button">کارت استوری</button>
+        <button id="copy" class="ghost" type="button">کپی شعر</button>
+        <button id="link" class="ghost" type="button">کپی لینک</button>
+        <button id="again" class="ghost" type="button">فال دوباره</button>
+      </div>
+    </article>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer><p id="source"></p><p>فال برای سرگرمی و حال خوب است 🌙</p></footer>
+  <noscript><p class="status">برای گرفتن فال، جاوااسکریپت را روشن کنید.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

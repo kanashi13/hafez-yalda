@@ -1,0 +1,48 @@
+name: Test and deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test
+        run: |
+          node --test tests/core.test.mjs
+          python3 -m unittest discover -s tests
+      - name: Cache compressed audio
+        id: audio
+        uses: actions/cache@v4
+        with:
+          path: site/audio
+          key: audio-${{ hashFiles('scripts/fetch_audio.sh') }}
+      - name: Fetch and compress audio
+        if: steps.audio.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          bash scripts/fetch_audio.sh
+      - name: Self-host Vazirmatn font
+        run: |
+          npm install --prefix "$RUNNER_TEMP/font" vazirmatn@33.0.3
+          cp "$RUNNER_TEMP/font/node_modules/vazirmatn/fonts/webfonts/Vazirmatn[wght].woff2" site/fonts/Vazirmatn.woff2
+      - name: Version the offline cache
+        run: sed -i "s/const VERSION = 'dev'/const VERSION = '${GITHUB_SHA}'/" site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deployment
+        uses: actions/deploy-pages@v4
